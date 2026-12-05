@@ -5,7 +5,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "regions": [
-    "hnd1"
+    "icn1"
   ],
   "functions": {
     "api/index.ts": {

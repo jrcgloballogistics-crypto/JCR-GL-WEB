@@ -18,7 +18,7 @@ Your PC setup is unchanged: `npm run dev` and `npm start` work exactly as before
 
 | File | Purpose |
 |---|---|
-| `vercel.json` | Vite build → `dist/`; `/api/*` → `api/index.ts`; all other paths → `index.html`; function region `hnd1` (Tokyo, same region as the database); 60 s time limit; security & cache headers |
+| `vercel.json` | Vite build → `dist/`; `/api/*` → `api/index.ts`; all other paths → `index.html`; function region `icn1` (Seoul, same region as the database); 60 s time limit; security & cache headers |
 | `api/index.ts` | The function. Answers 503 if `OWNER_EMAIL` / `OWNER_PASSWORD` / `APP_SESSION_SECRET` are missing or too weak, or `DATABASE_URL` is not Postgres, or the database schema is older than the code |
 | `middleware.ts` | Vercel Routing Middleware: checks the login cookie (signature + expiry) before serving any page; without it every page except `/login` redirects to `/login`. Fails closed if the login settings are missing |
 | `.vercelignore` | Keeps `.env`, local data and test output out of CLI uploads |
@@ -60,10 +60,11 @@ Preview deployments share the production database, so a Preview login cookie can
    e.g. `https://<your-site>/settings` in a private window goes to `/login`, and that
    `https://<your-site>/api/lrs` answers 401.
 
-**Region:** the function runs in `hnd1` (Tokyo) because the Supabase project is in Tokyo (`ap-northeast-1`).
-Every screen makes several database queries; far apart they add ~170 ms each (measured: alerts 4.5 s from India
-to Tokyo vs. milliseconds within one region). If you move the database to Mumbai (`ap-south-1`, recommended for
-Rajasthan users), change `"regions"` in `vercel.json` to `["bom1"]`.
+**Region:** the function runs in `icn1` (Seoul) because the Supabase project is in Seoul (`ap-northeast-2`).
+Every screen makes several database queries; far apart they add ~170 ms each (measured: alerts 4.5 s with the
+function and database in different regions vs. milliseconds within one region). Always keep the function next to
+the database: if you move the database, change `"regions"` in `vercel.json` to match (e.g. Mumbai `ap-south-1`
+→ `["bom1"]`, Tokyo `ap-northeast-1` → `["hnd1"]`).
 
 ## Database migrations (schema changes)
 

@@ -6,3 +6,9 @@ dist
 .vercel
 data
 .vercel-check
+
+.env.*
+!.env.example
+test-output/
+.sscr/
+*.tsbuildinfo
