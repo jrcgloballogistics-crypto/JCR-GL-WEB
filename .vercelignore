@@ -1,0 +1,11 @@
+# Never upload local secrets or local data with `vercel deploy`
+.env
+.env.*
+!.env.example
+data
+.sscr
+.vercel-check
+test-output
+node_modules
+dist
+*.log
